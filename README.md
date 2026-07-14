@@ -64,4 +64,8 @@ Version history is recorded in [CHANGELOG.md](CHANGELOG.md).
 
 Code and documentation are available under the MIT License. Bytebill artwork and derived visual assets are available under CC BY 4.0. See [LICENSE](LICENSE) for attribution and details.
 
+## Disclaimer
+
+Bytebill and all included files are provided **as is**, without warranties or guarantees of any kind. To the fullest extent permitted by applicable law, STI GmbH and the contributors are not liable for claims, damages, losses, or other liability arising from the package or its use. See [LICENSE](LICENSE) for the full terms.
+
 Pet behavior and availability can vary by Codex surface. Refer to the official [Pets documentation](https://learn.chatgpt.com/docs/pets) for current product guidance.

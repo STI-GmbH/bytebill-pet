@@ -43,3 +43,13 @@ License: https://creativecommons.org/licenses/by/4.0/
 Required attribution: "Bytebill by STI GmbH, licensed under CC BY 4.0."
 
 This license does not grant rights to STI GmbH names, logos, or trademarks.
+
+Package-wide disclaimer
+-----------------------
+
+The entire Bytebill package, including its software, documentation, artwork,
+and derived visual assets, is provided "AS IS", without warranty or guarantee
+of any kind, express or implied. To the fullest extent permitted by applicable
+law, STI GmbH and the contributors shall not be liable for any claim, damages,
+losses, or other liability arising from, out of, or in connection with the
+package or its use, modification, publication, or distribution.
