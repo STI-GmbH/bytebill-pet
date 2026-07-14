@@ -1,0 +1,49 @@
+name: Publish release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install validator dependency
+        run: python -m pip install -r requirements.txt
+
+      - name: Validate desktop and web packages
+        run: >-
+          python scripts/validate_pet.py
+          --desktop pet/bytebill
+          --web dist/web/bytebill-upload.webp
+          --scan-root .
+
+      - name: Build release artifacts
+        shell: bash
+        run: |
+          mkdir -p release
+          (cd pet && zip -r "../release/bytebill-desktop-v2-${GITHUB_REF_NAME}.zip" bytebill)
+          cp dist/web/bytebill-upload.webp "release/bytebill-web-upload-${GITHUB_REF_NAME}.webp"
+          (cd release && sha256sum bytebill-* > SHA256SUMS.txt)
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release/bytebill-desktop-v2-${{ github.ref_name }}.zip
+            release/bytebill-web-upload-${{ github.ref_name }}.webp
+            release/SHA256SUMS.txt
